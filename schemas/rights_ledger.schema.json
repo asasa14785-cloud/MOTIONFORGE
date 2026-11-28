@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/rights_ledger.schema.json",
+  "title": "MOTIONFORGE Rights Ledger",
+  "type": "object",
+  "required": ["schema_version", "assets"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "project_id": {"type": "string"},
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "asset_type", "source_url", "license_status", "commercial_use_review"],
+        "properties": {
+          "asset_id": {"type": "string"},
+          "asset_type": {"enum": ["video", "image", "audio", "font", "icon", "model", "dataset", "plugin", "code", "template", "other"]},
+          "source_url": {"type": "string", "format": "uri"},
+          "creator": {"type": ["string", "null"]},
+          "provider": {"type": ["string", "null"]},
+          "license_id": {"type": ["string", "null"]},
+          "license_url": {"type": ["string", "null"]},
+          "license_status": {"enum": ["approved", "user_owned", "public_domain", "review_required", "rejected", "unknown"]},
+          "commercial_use_review": {"enum": ["approved", "restricted", "not_allowed", "pending", "unknown"]},
+          "attribution_text": {"type": ["string", "null"]},
+          "modification_allowed": {"type": ["boolean", "null"]},
+          "redistribution_allowed": {"type": ["boolean", "null"]},
+          "model_weight_license": {"type": ["string", "null"]},
+          "dataset_license": {"type": ["string", "null"]},
+          "downloaded_at": {"type": ["string", "null"], "format": "date-time"},
+          "sha256": {"type": ["string", "null"]},
+          "evidence": {"type": "array", "items": {"type": "string"}},
+          "reviewer": {"type": ["string", "null"]},
+          "notes": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

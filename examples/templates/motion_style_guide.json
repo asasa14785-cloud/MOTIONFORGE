@@ -1,0 +1,9 @@
+{
+  "project_id": "REPLACE_ME",
+  "visual_grammar": {"typography": {}, "grid": {}, "palette": {}, "materials": {}, "depth": {}, "lighting": {}},
+  "motion_grammar": {"entry_families": [], "impact_language": [], "hold_rules": [], "exit_families": [], "easing_tokens": [], "transition_rules": []},
+  "safe_areas": {"16:9": {"top": 0.06, "right": 0.06, "bottom": 0.08, "left": 0.06}},
+  "accessibility": {"minimum_text_contrast": "review", "minimum_caption_duration_seconds": 1.0, "avoid_flash_frequency_hz": 3},
+  "prohibited_unless_briefed": ["unmotivated_particles", "generic_glow", "random_glitch", "unmotivated_speed_lines", "generated_people", "generated_mascots"],
+  "reference_dna": {"source_reference_ids": [], "observed_characteristics": [], "do_not_copy": []}
+}

@@ -1,0 +1,7 @@
+{
+  "source-probe": {"inputs": {"source_sha256": "abc123"}, "depends_on": [], "artifact": "analysis/probe.json"},
+  "shot-map": {"inputs": {"detector": "ffmpeg-scene-score-v1", "threshold": 0.28}, "depends_on": ["source-probe"], "time_range": [0, 60], "artifact": "analysis/scenes.json"},
+  "title-overlay": {"inputs": {"text": "OPEN THE NEXT CHAPTER", "font": "user-approved-font", "entry": "clip-slam"}, "depends_on": ["shot-map"], "time_range": [3.0, 6.0], "artifact": "renders/overlays/title.webm"},
+  "music-bed": {"inputs": {"music_asset_hash": "music-a1", "gain_db": -18}, "depends_on": ["source-probe"], "time_range": [0, 60], "artifact": "renders/audio/music.wav"},
+  "final-composite": {"inputs": {"codec": "h264", "crf": 18}, "depends_on": ["title-overlay", "music-bed"], "time_range": [0, 60], "artifact": "renders/final/master.mp4"}
+}

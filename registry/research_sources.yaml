@@ -1,0 +1,27 @@
+version: 1
+last_updated: "2026-11-28"
+source_groups:
+  source_code:
+    - {name: GitHub, url: "https://github.com", purpose: "repositories, releases, issues, CI, security advisories"}
+    - {name: Hugging Face Hub, url: "https://huggingface.co", purpose: "models, datasets, Spaces, model cards"}
+    - {name: GitLab, url: "https://gitlab.com", purpose: "code projects and CI; inspect license and activity"}
+    - {name: Codeberg, url: "https://codeberg.org", purpose: "independent open-source repositories"}
+  papers_and_technical:
+    - {name: arXiv, url: "https://arxiv.org", purpose: "preprints; require peer and reproduction check"}
+    - {name: CVF Open Access, url: "https://openaccess.thecvf.com", purpose: "computer vision papers and supplemental material"}
+    - {name: ACM Digital Library, url: "https://dl.acm.org", purpose: "graphics, HCI, animation and multimedia research"}
+    - {name: SIGGRAPH, url: "https://www.siggraph.org", purpose: "production graphics and animation techniques"}
+    - {name: FFmpeg Filters, url: "https://ffmpeg.org/ffmpeg-filters.html", purpose: "filters, codec and alpha behavior"}
+  patents:
+    - {name: Google Patents, url: "https://patents.google.com", purpose: "cross-jurisdiction discovery and family exploration"}
+    - {name: USPTO Patent Public Search, url: "https://ppubs.uspto.gov/pubwebapp/", purpose: "official US patent/application search"}
+    - {name: USPTO Patent Center, url: "https://patentcenter.uspto.gov", purpose: "US application status and file wrapper"}
+    - {name: WIPO PATENTSCOPE, url: "https://patentscope.wipo.int", purpose: "PCT and participating national/regional documents"}
+    - {name: EPO Espacenet, url: "https://worldwide.espacenet.com", purpose: "international discovery and family data"}
+    - {name: EPO OPS, url: "https://www.epo.org/en/searching-for-patents/data/web-services/ops", purpose: "programmatic patent data under provider terms"}
+  asset_sources:
+    - {name: Poly Haven, url: "https://polyhaven.com", purpose: "CC0 HDRI, textures and models; API credit/User-Agent applies"}
+    - {name: AmbientCG, url: "https://ambientcg.com", purpose: "CC0 PBR materials and HDRI; verify asset page"}
+    - {name: Openverse, url: "https://openverse.org", purpose: "license-aware media discovery; per-item rights check"}
+    - {name: Kenney, url: "https://kenney.nl/assets", purpose: "curated graphics/UI/game packs; check pack license"}
+    - {name: Freesound, url: "https://freesound.org", purpose: "sound search; free API restrictions apply"}

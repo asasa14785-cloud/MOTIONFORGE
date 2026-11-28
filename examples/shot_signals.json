@@ -1,0 +1,42 @@
+{
+  "shots": [
+    {
+      "shot_id": "S001",
+      "cluster_id": "wide-product-shot",
+      "start": 0.0,
+      "end": 2.8,
+      "signals": {
+        "semantic_relevance": 0.94,
+        "visual_quality": 0.87,
+        "novelty": 0.73,
+        "action_completeness": 0.88,
+        "speech_completeness": 0.9,
+        "music_alignment": 0.7,
+        "negative_space": 0.83,
+        "hook_strength": 0.92,
+        "technical_defect": 0.02,
+        "redundancy": 0.05
+      },
+      "evidence": ["Agent visual review of representative frames"]
+    },
+    {
+      "shot_id": "S002",
+      "cluster_id": "detail-closeup",
+      "start": 2.8,
+      "end": 5.2,
+      "signals": {
+        "semantic_relevance": 0.82,
+        "visual_quality": 0.93,
+        "novelty": 0.81,
+        "action_completeness": 0.79,
+        "speech_completeness": 0.88,
+        "music_alignment": 0.86,
+        "negative_space": 0.64,
+        "hook_strength": 0.75,
+        "technical_defect": 0.01,
+        "redundancy": 0.02
+      },
+      "evidence": ["Sharp detail frame; product feature visible"]
+    }
+  ]
+}

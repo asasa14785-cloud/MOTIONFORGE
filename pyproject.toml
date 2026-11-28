@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "motionforge-post"
+version = "0.1.0"
+description = "Agent-first modular video editing, motion graphics, asset research and post-production orchestration"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "MOTIONFORGE contributors" }]
+dependencies = [
+  "requests>=2.32,<3",
+  "Pillow>=10.0,<13",
+  "PyYAML>=6.0,<7",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp[cli]>=2.0,<3"]
+scene = ["scenedetect-headless>=0.7.3,<0.8"]
+otio = ["opentimelineio>=0.17,<0.20"]
+research = ["huggingface_hub>=0.30"]
+quality = ["jsonschema>=4.22", "numpy>=1.26"]
+vision = ["opencv-python-headless>=4.10", "numpy>=1.26"]
+audio = ["librosa>=0.10.2"]
+all = ["mcp[cli]>=2.0,<3", "scenedetect-headless>=0.7.3,<0.8", "opentimelineio>=0.17,<0.20", "huggingface_hub>=0.30", "jsonschema>=4.22", "numpy>=1.26", "opencv-python-headless>=4.10", "librosa>=0.10.2"]
+dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.11"]
+
+[project.scripts]
+motionforge = "motionforge.cli:main"
+motionforge-research = "motionforge.research.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

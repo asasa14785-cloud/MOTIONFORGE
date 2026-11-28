@@ -1,0 +1,10 @@
+{
+  "beats": [1.0, 2.0, 3.0, 4.0],
+  "speech_boundaries": [1.92, 3.98],
+  "visual_peaks": [2.04, 4.08],
+  "candidates": [
+    {"id": "CUT_A", "time_seconds": 2.0, "semantic_cut_value": 0.9, "continuity_risk": 0.1},
+    {"id": "CUT_B", "time_seconds": 3.0, "semantic_cut_value": 0.5, "inside_speech": true, "continuity_risk": 0.2},
+    {"id": "CUT_C", "time_seconds": 4.04, "semantic_cut_value": 0.8, "continuity_risk": 0.05}
+  ]
+}

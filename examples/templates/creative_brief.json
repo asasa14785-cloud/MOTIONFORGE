@@ -1,0 +1,16 @@
+{
+  "project_id": "REPLACE_ME",
+  "objective": "",
+  "audience": "",
+  "platforms": ["16:9"],
+  "duration_target_seconds": null,
+  "language": "",
+  "call_to_action": "",
+  "must_keep": [],
+  "must_avoid": [],
+  "factual_claims": [],
+  "brand_constraints": {"logo_files": [], "brand_colors": [], "fonts": [], "people_policy": "preserve_source_people; do_not_generate_unrequested_people"},
+  "delivery": {"codec": "h264", "container": "mp4", "resolution": "source_or_brief", "fps": "match_source_unless_requested"},
+  "assumptions": [],
+  "confidence_notes": []
+}

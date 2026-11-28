@@ -1,0 +1,28 @@
+version: 1
+last_updated: "2026-11-28"
+principle: "Search for engineering capabilities and recent working implementations; do not rank by stars alone."
+queries:
+  video_understanding:
+    github: ["video understanding temporal localization scene graph", "video highlight detection semantic shot selection", "multimodal video analysis open source"]
+    huggingface: ["video understanding", "temporal action localization", "video scene detection"]
+    papers: ["video summarization temporal saliency", "multimodal video editing agent"]
+  editing_agents:
+    github: ["agentic video editor ffmpeg", "video editing MCP agent", "timeline editor LLM EDL"]
+    huggingface: ["video-language-model", "video agent", "audio-video understanding"]
+  motion_graphics:
+    github: ["motion graphics engine open source", "kinetic typography animation", "remotion motion graphics templates", "lottie animation runtime", "motion canvas graphics"]
+    papers: ["text driven motion graphics", "procedural animation typography", "audio reactive motion graphics"]
+  vfx_tracking:
+    github: ["planar tracking video open source", "optical flow point tracking video", "video segmentation SAM2", "camera tracking photogrammetry open source"]
+    huggingface: ["video segmentation", "depth estimation video", "optical flow", "video matting"]
+  audio_post:
+    github: ["word level speech alignment", "audio source separation dialogue music", "audio loudness EBU R128", "beat tracking audio onset detection"]
+    huggingface: ["speech enhancement", "music source separation", "voice activity detection", "audio event classification"]
+    papers: ["dialogue aware music ducking", "audio beat synchronization video editing"]
+  color_finishing:
+    github: ["OpenColorIO ACES color pipeline", "video shot matching color grading open source", "HDR tone mapping video"]
+  assets:
+    images: ["editorial motion graphics texture CC0", "abstract industrial background CC0", "architecture material texture CC0"]
+    audio: ["foley mechanical impact CC0", "cinematic texture sound CC0", "room tone ambience CC0"]
+  patents:
+    concepts: ["semantic video editing shot selection", "motion event triggered visual audio effects", "transcript driven title animation", "beat synchronized transitions", "render cache dependency invalidation", "dialogue aware audio ducking", "automatic composition reframing", "AI video editing timeline"]

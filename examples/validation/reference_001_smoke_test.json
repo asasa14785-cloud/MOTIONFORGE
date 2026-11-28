@@ -1,0 +1,26 @@
+{
+  "test_media_name": "1000092996.mp4",
+  "source_sha256": "6548e02680ceccbbdcbd221799fc5a6c95d27c7b91c73ec731e391c0a4313457",
+  "source_immutable": true,
+  "duration_seconds": 36.522993,
+  "width": 768,
+  "height": 576,
+  "fps": 24.0,
+  "candidate_visual_changes": 16,
+  "analysis_contact_sheet_frames": 18,
+  "starter_plan_markers": 18,
+  "starter_plan_validation": "PASS",
+  "alpha_composite_test": {
+    "status": "PASS",
+    "duration_seconds": 36.522993,
+    "video_codec": "h264",
+    "resolution": [
+      768,
+      576
+    ],
+    "fps": 24.0,
+    "audio_present": true,
+    "scope": "Technical metadata checks only; not a subjective picture/audio quality certification."
+  },
+  "disclaimer": "This is a technical smoke test using a synthetic transparent overlay, not a finished creative edit and not subjective audio/visual quality certification."
+}

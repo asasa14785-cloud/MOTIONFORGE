@@ -1,0 +1,83 @@
+last_checked: "2026-11-28"
+disclaimer: "Google Patents status labels are automated assumptions, not legal opinions. Verify claims, family members, jurisdiction, ownership and legal events with official patent offices/counsel before commercial implementation."
+patents:
+  - id: US12725635B2
+    title: Systems and methods for automating video editing
+    assignee: Visual Supply Co
+    url: https://patents.google.com/patent/US12725635B2/en
+    publication_date: "2026-09-01"
+    status_seen: "Active - granted 2026-09-01 per Google Patents page"
+    concept: "Semantic video embeddings, spatial/context categories, automatic clip sequencing and emphasis of atypical/interesting segments."
+    derived_design_principle: "Score shots on narrative relevance, uniqueness, image quality and role; don't choose montage order randomly."
+    product_module: editorial-intelligence
+    risk: high_review_required
+  - id: US12206930B2
+    title: Video editing using transcript text stylization and layout
+    assignee: Adobe Inc
+    url: https://patents.google.com/patent/US12206930
+    publication_date: "2025-01-21"
+    status_seen: "Active - granted 2025-01-21 per Google Patents page"
+    concept: "Select word/sentence transcript ranges and associate text styles/layouts with corresponding video effects."
+    derived_design_principle: "Create word-level transcript objects that can drive subtitle timing and a separate graphic-style selection layer."
+    product_module: transcript-motion-bridge
+    risk: high_review_required
+  - id: US11804246B2
+    title: Automatic video editing using beat matching detection
+    assignee: SOCLIP SA
+    url: https://patents.google.com/patent/US11804246B2/en
+    publication_date: "2023-10-31"
+    status_seen: "Active - granted 2023-10-31 per Google Patents page"
+    concept: "Audio hit/no-hit segmentation, cut vectors, effects vectors and beat-matched content."
+    derived_design_principle: "Use musical events to rank candidate transition points, then reject points that split speech or motion awkwardly."
+    product_module: rhythm-editor
+    risk: high_review_required
+  - id: US12706122B2
+    title: Systems and methods for synchronizing visual content to audio
+    assignee: Canva Pty Ltd
+    url: https://patents.google.com/patent/US20250259655A1/en
+    publication_date: "2025-08-14"
+    status_seen: "Granted 2026-08-11; active per Google Patents page"
+    concept: "Detection of downbeats and non-downbeat events to synchronize scene/visual transitions."
+    derived_design_principle: "Maintain multi-resolution beat grids (bar, downbeat, subdivision) and attach transition candidates to grid candidates rather than only every beat."
+    product_module: rhythm-editor
+    risk: high_review_required
+  - id: WO2022192883A1
+    title: Automated video editing to add visual or audio effect corresponding to a detected motion of an object in the video
+    assignee: Snap Inc
+    url: https://patents.google.com/patent/WO2022192883A1/en
+    publication_date: "2022-09-15"
+    status_seen: "PCT record marked ceased by Google Patents; national family members must be checked separately"
+    concept: "Classify object motion and trigger matching visual/audio effect based on motion characteristics."
+    derived_design_principle: "Motion-event classifier can propose impact, rebound, repetition or drift-linked graphic/audio responses; require confidence and editor approval."
+    product_module: motion-event-coupler
+    risk: family_review_required
+  - id: US7103839B1
+    title: Tracking the validity of cache frames in digital movie editing
+    assignee: Adobe Inc (original Adobe Systems Inc)
+    url: https://patents.google.com/patent/US7103839B1
+    publication_date: "2006-09-05"
+    status_seen: "Expired - Lifetime, 2023-08-22 per Google Patents page"
+    concept: "Interval-based dependency tracking to invalidate only cached frames affected by edits."
+    derived_design_principle: "Build a node dependency graph and invalidate only nodes and time intervals whose inputs changed; preserve unaffected overlay renders."
+    product_module: delta-render-cache
+    risk: historical_patent_study_not_FTO_clearance
+  - id: US11327710B2
+    title: Automatic audio ducking with real time feedback based on fast integration of signal levels
+    assignee: Adobe Inc
+    url: https://patents.google.com/patent/US20200225907A1/en
+    publication_date: "2022-05-10"
+    status_seen: "Granted; verify live status and family events before implementation"
+    concept: "Use short-window signal-level summaries and reusable accumulated values to place/update ducking keyframes when dialogue changes."
+    derived_design_principle: "Calculate dialogue-aware music ducking from actual speech energy and update gain envelopes if speech timing changes."
+    product_module: dialogue-aware-mix
+    risk: high_review_required
+  - id: US10861159B2
+    title: Method, system and computer program product for automatically altering a video stream
+    assignee: ARM Ltd (original Apical Ltd)
+    url: https://patents.google.com/patent/US10861159B2/en
+    publication_date: "2020-12-08"
+    status_seen: "Active, expires 2036-09-27 per Google Patents page"
+    concept: "Frame-by-frame object metadata and functional/aesthetic target-composition rules for crop/zoom/pan/reframe."
+    derived_design_principle: "Define safe-area, subject-preservation and visual-balance rules per aspect ratio; compare crop candidates, not just face-center."
+    product_module: adaptive-reframe
+    risk: high_review_required

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "demo_project",
+  "assets": [
+    {
+      "asset_id": "sample-user-footage-001",
+      "asset_type": "video",
+      "source_url": "https://example.invalid/user-uploaded-footage",
+      "creator": null,
+      "provider": "user-provided",
+      "license_id": "USER_OWNED_OR_AUTHORIZED",
+      "license_url": null,
+      "license_status": "review_required",
+      "commercial_use_review": "pending",
+      "attribution_text": null,
+      "modification_allowed": null,
+      "redistribution_allowed": null,
+      "downloaded_at": null,
+      "sha256": null,
+      "evidence": [],
+      "reviewer": null,
+      "notes": "Replace the example URL and confirm ownership/authorization before commercial delivery."
+    }
+  ]
+}

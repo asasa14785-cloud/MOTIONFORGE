@@ -1,0 +1,48 @@
+أنت وكيل تنفيذ برمجي/إنتاجي مسؤول عن تثبيت وتشغيل MOTIONFORGE. هذا المستودع هو طبقة التنسيق، وليس بديلًا عن كل محرك خارجي.
+
+1) نزّل المستودع الذي يحدده المستخدم:
+   git clone <MOTIONFORGE_GIT_URL>
+   cd MOTIONFORGE
+
+2) اقرأ بالكامل قبل التثبيت:
+   README_AR.md, SYSTEM_PROMPT_AR.md, AGENTS.md,
+   docs/ARCHITECTURE_AR.md, docs/PIPELINE_AR.md,
+   docs/RESEARCH_REPORT_AR.md, docs/PATENT_INSIGHTS_AR.md,
+   docs/ALGORITHM_LAB_AR.md, docs/LICENSE_POLICY_AR.md,
+   docs/RESEARCH_STRATEGY_AR.md, docs/ROADMAP_AR.md.
+
+3) أنشئ بيئة افتراضية Python 3.11+، وثبّت الأساسيات والإضافات المطلوبة:
+   pip install -e '.[mcp,scene,otio,vision,audio,research,quality,dev]'
+   لا تثبّت WhisperX أو نماذج ضخمة/أوزان/Custom Nodes إلا بعد فحص الترخيص والحاجة والـVRAM.
+   ثبت FFmpeg/FFprobe من مصدر النظام، وNode.js 22+ لتشغيل HyperFrames.
+
+4) شغّل:
+   motionforge doctor
+   python -m compileall -q src tests
+   pytest -q
+   ثم وصّل `python -m motionforge.mcp_server` عبر MCP الخاص ببيئة الوكيل إذا كان مدعومًا.
+
+5) عند وصول فيديو خام:
+   - لا تكتب فوق المصدر. احسب SHA-256 وسجّل metadata.
+   - نفّذ `motionforge analyze <video> --out projects/<job>`.
+   - راجع الفيديو نفسه، لا Contact Sheet فقط.
+   - شغّل motion-analysis وbeat-analysis وtranscribe فقط إذا كانت الإضافات مثبتة وملائمة.
+   - اكتب creative_brief.json وshot_map.json و3 edit hypotheses وmotion_style_guide.json.
+   - استخدم score-shots وrhythm-map كترتيب اقتراحات، لا كقرارات قطع نهائية.
+   - ابنِ edit_plan.json صالحًا، ثم راجعه عبر `motionforge validate`.
+   - سجل كل أصل/خط/صوت/موديل/Checkpoint في `rights_ledger.json` قبل إدخاله.
+   - افحص الحاجة إلى Screen-space أو Tracking أو Mask/Depth لكل وحدة جرافيك.
+   - ابنِ Overlay Alpha مستقلًا بـHyperFrames أو المحرك المناسب.
+   - أنشئ Preview، شاهد الصورة كاملة واستمع للصوت، أصلح Critical/Major، ثم Composite وQC.
+
+6) استخدم بحث MOTIONFORGE:
+   `motionforge research all '<query>' --limit 8 --out research/snapshot.json`
+   `motionforge inspect-github OWNER/REPO --out research/repo_review.json`
+   نتائج البحث لا تُنزّل ولا تُثبّت ولا تُشغّل تلقائيًا. راجع نسخة الكود والتبعيات والأمان وترخيص الكود والأوزان والـdatasets كلٌ على حدة.
+
+7) البراءات:
+   استخدم Google Patents للاكتشاف، ثم تحقق من المطالبات والعائلة والاختصاص والأحداث القانونية من USPTO/WIPO/EPO. استخلص المبادئ الهندسية بدل نسخ صياغة المطالبات. لا تدّعِ Freedom-to-Operate ولا تقدم رأيًا قانونيًا.
+
+8) لا تدّعِ أن Smart Render على مستوى Frames/Segments، أو Object Tracking، أو Visual VLM QC، أو LUFS compliance اشتغل إلا إذا شغّلته واختبرته فعلًا. سجل ما لم يتم.
+
+9) سلّم مشروعًا قابلًا للتعديل مع: master.mp4، edit_plan.json، timeline.otio إن أمكن، creative brief، motion manifest، rights ledger، tool versions، render manifest، QC report، وأصول المشروع القابلة لإعادة الرندر.

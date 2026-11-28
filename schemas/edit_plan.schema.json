@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/edit_plan.schema.json",
+  "title": "MOTIONFORGE Edit Plan",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_id",
+    "source",
+    "format",
+    "tracks",
+    "render_policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      },
+      "additionalProperties": true
+    },
+    "format": {
+      "type": "object",
+      "required": ["width", "height", "fps", "duration_seconds"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "fps": {"type": "number", "exclusiveMinimum": 0},
+        "duration_seconds": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "clips"],
+        "properties": {
+          "id": {"type": "string"},
+          "kind": {
+            "enum": ["video", "graphics", "sound_effects", "music", "audio"]
+          },
+          "clips": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "timeline_in", "duration"],
+              "properties": {
+                "id": {"type": "string"},
+                "timeline_in": {"type": "number", "minimum": 0},
+                "duration": {"type": "number", "exclusiveMinimum": 0},
+                "source_in": {"type": "number", "minimum": 0},
+                "text": {"type": "string"},
+                "asset_source": {"type": "string"},
+                "license_status": {
+                  "enum": [
+                    "approved",
+                    "user_owned",
+                    "public_domain",
+                    "review_required",
+                    "restricted_noncommercial",
+                    "denied"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "render_policy": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,298 @@
+registry_version: 1
+last_researched: "2026-11-28"
+policy: "Catalogued sources are candidates. Installation and commercial use require per-version and per-model license verification."
+sources:
+  - id: gitlab
+    name: GitLab
+    url: https://gitlab.com
+    layer: repository_research
+    decision: research_adapter
+    code_license: per_repository
+    commercial_status: inspect_each_repository
+    why: "Search additional source repositories and inspect project activity/license metadata."
+  - id: codeberg
+    name: Codeberg
+    url: https://codeberg.org
+    layer: repository_research
+    decision: research_adapter
+    code_license: per_repository
+    commercial_status: inspect_each_repository
+    why: "Search independent public source repositories; license metadata may need manual inspection."
+  - id: hyperframes
+    name: HyperFrames
+    url: https://github.com/heygen-com/hyperframes
+    layer: render_motion
+    decision: adopt_primary
+    code_license: Apache-2.0
+    commercial_status: permissive_code_check_external_assets
+    why: "Agent-native HTML/CSS/JS deterministic video renderer; alpha WebM, MOV and PNG-sequence outputs."
+    version_pin: "0.9.104 (verified npm latest tag on 2026-11-28)"
+    install: "npm install hyperframes@0.9.104"
+    runtime: "Node.js >=22, FFmpeg"
+    risk: "External fonts, models and imported media retain their own licenses."
+  - id: ffmpeg
+    name: FFmpeg
+    url: https://github.com/FFmpeg/FFmpeg
+    layer: media_io_encode
+    decision: adopt_core
+    code_license: LGPL-2.1-or-later_with_GPL_components_possible
+    commercial_status: conditional_build_configuration
+    why: "Decode, encode, remux, audio filters, alpha compositing and quality probes."
+    install: "Install an FFmpeg build and record ffmpeg -buildconf output."
+    risk: "Build configuration can introduce GPL or nonfree components; do not bundle binaries without auditing."
+  - id: pexels_api
+    name: Pexels API
+    url: https://www.pexels.com/api/documentation/
+    layer: stock_asset_research
+    decision: optional_existing_api_key_only
+    code_license: provider_api_terms
+    commercial_status: per_asset_provider_terms_review
+    why: "Search videos/photos through API. Prominent Pexels link and creator credit guidance apply. New API key issuance was paused on 2026-11-28."
+  - id: pixabay_api
+    name: Pixabay API
+    url: https://pixabay.com/api/docs/
+    layer: stock_asset_research
+    decision: optional_api_key
+    code_license: provider_api_terms
+    commercial_status: per_asset_content_license_review
+    why: "Search images/videos; API responses require 24h cache and prohibit systematic mass downloads."
+  - id: opentimelineio
+    name: OpenTimelineIO
+    url: https://github.com/AcademySoftwareFoundation/OpenTimelineIO
+    layer: timeline_interchange
+    decision: adopt_core_optional_python_binding
+    code_license: Apache-2.0
+    commercial_status: permissive
+    why: "Editorial timeline representation, adapters, tracks, clips, transitions, markers and metadata."
+  - id: pyscenedetect
+    name: PySceneDetect
+    url: https://github.com/Breakthrough/PySceneDetect
+    layer: shot_analysis
+    decision: adopt_core_optional_python_binding
+    code_license: BSD-3-Clause
+    commercial_status: permissive
+    why: "Adaptive/content/hash/histogram/threshold scene-change detection; exports scene lists, EDL and OTIO."
+  - id: opencv
+    name: OpenCV
+    url: https://github.com/opencv/opencv
+    layer: vision_tracking
+    decision: adopt_core
+    code_license: Apache-2.0_for_4.5_plus
+    commercial_status: verify_version
+    why: "Optical flow, point tracking, feature matching, homography and image transforms."
+  - id: sam2
+    name: SAM 2
+    url: https://github.com/facebookresearch/sam2
+    layer: segmentation_roto
+    decision: adopt_optional
+    code_license: Apache-2.0
+    commercial_status: verify_checkpoint_and_dataset_terms
+    why: "Promptable video segmentation and persistent object masks."
+    risk: "Check the exact checkpoint/model card and inference memory requirements."
+  - id: whisperx
+    name: WhisperX
+    url: https://github.com/m-bain/whisperx
+    layer: speech_intelligence
+    decision: adopt_optional
+    code_license: BSD-2-Clause
+    commercial_status: verify_models_and_diarization_dependencies
+    why: "Word-level timestamps and optional diarization for transcript-driven editing/captions."
+  - id: faster_whisper
+    name: faster-whisper
+    url: https://github.com/SYSTRAN/faster-whisper
+    layer: speech_intelligence
+    decision: adopt_optional
+    code_license: MIT
+    commercial_status: verify_model_terms
+    why: "Efficient Whisper inference for local transcription."
+  - id: whisper_cpp
+    name: whisper.cpp
+    url: https://github.com/ggml-org/whisper.cpp
+    layer: speech_intelligence
+    decision: adopt_alternative
+    code_license: MIT
+    commercial_status: verify_model_terms
+    why: "Local CPU/GPU speech recognition without Python-heavy dependencies."
+  - id: librosa
+    name: librosa
+    url: https://github.com/librosa/librosa
+    layer: audio_analysis
+    decision: adopt_optional
+    code_license: ISC
+    commercial_status: permissive
+    why: "Onsets, tempo, spectral features, beats and audio signal analysis."
+  - id: demucs
+    name: Demucs
+    url: https://github.com/facebookresearch/demucs
+    layer: source_separation
+    decision: optional_legacy
+    code_license: MIT
+    commercial_status: verify_model_and_dependency_terms
+    why: "Music source separation into stems."
+    risk: "Upstream repository states it is no longer actively maintained; evaluate maintained forks before production."
+  - id: pyloudnorm
+    name: pyloudnorm
+    url: https://github.com/csteinmetz1/pyloudnorm
+    layer: audio_quality
+    decision: adopt_optional
+    code_license: MIT
+    commercial_status: permissive
+    why: "Integrated loudness measurement support."
+  - id: opencolorio
+    name: OpenColorIO
+    url: https://github.com/AcademySoftwareFoundation/OpenColorIO
+    layer: color_management
+    decision: adopt_core_optional
+    code_license: BSD-3-Clause
+    commercial_status: permissive
+    why: "Consistent color management and ACES-aware production pipelines."
+  - id: openimageio
+    name: OpenImageIO
+    url: https://github.com/AcademySoftwareFoundation/OpenImageIO
+    layer: image_io
+    decision: adopt_optional
+    code_license: Apache-2.0
+    commercial_status: permissive
+    why: "Image sequence, metadata and high-quality image I/O."
+  - id: blender
+    name: Blender
+    url: https://github.com/blender/blender
+    layer: 3d_motion_compositing
+    decision: adopt_optional_external_process
+    code_license: GPL-3.0-or-later
+    commercial_status: comply_with_GPL_distribution_rules
+    why: "3D, procedural animation, Geometry Nodes, VSE and compositor."
+  - id: natron
+    name: Natron
+    url: https://github.com/NatronGitHub/Natron
+    layer: node_compositing
+    decision: adopt_optional_external_process
+    code_license: GPL-2.0
+    commercial_status: comply_with_GPL_distribution_rules
+    why: "Node-based compositing, roto, tracking, curves and batch rendering."
+  - id: motion_canvas
+    name: Motion Canvas
+    url: https://github.com/motion-canvas/motion-canvas
+    layer: code_motion
+    decision: adopt_alternative
+    code_license: MIT
+    commercial_status: permissive
+    why: "Programmatic animation with timeline editor, useful for explainers and vector-driven graphics."
+  - id: opus_motion
+    name: Opus Motion Library
+    url: https://github.com/GovinduSasanka/opus-motion-library
+    layer: motion_asset_library
+    decision: adopt_selected_components
+    code_license: MIT
+    commercial_status: verify_remotion_runtime_terms_and_each_asset
+    why: "Large catalogue of reusable motion components, styles and transitions."
+    risk: "The library uses Remotion in its execution path; Remotion has separate licensing terms. Do not assume MIT on the library makes the renderer unrestricted."
+  - id: remotion
+    name: Remotion
+    url: https://github.com/remotion-dev/remotion
+    layer: render_motion
+    decision: evaluate_not_default
+    code_license: source_available_remotion_license
+    commercial_status: team_and_use_case_dependent
+    why: "Data-driven React video rendering and transparent video outputs."
+    risk: "Review current license and pricing for team size, automated rendering and commercial service use."
+  - id: rive_runtimes
+    name: Rive runtimes
+    url: https://github.com/rive-app/rive
+    layer: interactive_motion
+    decision: adopt_runtime_only
+    code_license: MIT_for_official_runtimes
+    commercial_status: verify_editor_authoring_terms
+    why: "Runtime playback of state-machine animations; useful for reusable UI motion."
+    risk: "Runtime license does not imply the editor or every asset is open-source."
+  - id: lottie_web
+    name: Lottie Web
+    url: https://github.com/airbnb/lottie-web
+    layer: vector_animation
+    decision: adopt_optional
+    code_license: MIT
+    commercial_status: permissive
+    why: "Interchange/playback of vector animations exported from compatible tools."
+  - id: mcp_python_sdk
+    name: Model Context Protocol Python SDK
+    url: https://github.com/modelcontextprotocol/python-sdk
+    layer: agent_tool_interface
+    decision: adopt_optional
+    code_license: MIT
+    commercial_status: permissive
+    why: "Expose local analysis, render and research functions to compatible AI agents."
+  - id: cutagent
+    name: CutAgent
+    url: https://github.com/DaKev/cutagent
+    layer: agent_editing_adapter
+    decision: study_optional
+    code_license: verify_at_clone
+    commercial_status: verify_at_clone
+    why: "Structured JSON commands and declarative edit decisions designed for agent workflows."
+  - id: makemyclip
+    name: MakeMyClip Editor
+    url: https://github.com/MakeMyClip/editor
+    layer: agent_editing_adapter
+    decision: study_optional
+    code_license: MIT
+    commercial_status: inspect_dependency_builds
+    why: "Local agent-driven editor with MCP, transcript edits and NLE exports."
+    risk: "Its optional ffmpeg-static bundles have distinct GPL/nonfree details; install system FFmpeg separately and audit dependencies."
+  - id: agentic_video_editor
+    name: Agentic Video Editor
+    url: https://github.com/paulduplessis/agentic-video-editor
+    layer: editorial_workflow_reference
+    decision: study_not_vendor
+    code_license: verify_at_clone
+    commercial_status: verify_at_clone
+    why: "Good reference for a linear, replayable raw-footage-to-cut pipeline."
+  - id: comfyui
+    name: ComfyUI
+    url: https://github.com/comfyanonymous/ComfyUI
+    layer: generative_asset_lab
+    decision: optional_isolated
+    code_license: GPL-3.0
+    commercial_status: review_distribution_and_model_terms
+    why: "Node-based local generation of graphic plates, textures and abstract elements."
+    risk: "Custom nodes and model weights have separate licenses; sandbox workflows."
+  - id: ltx_video
+    name: LTX-Video
+    url: https://github.com/Lightricks/LTX-Video
+    layer: generative_video_optional
+    decision: experimental_only
+    code_license: Apache-2.0
+    commercial_status: model_weight_license_restrictive_or_separate
+    why: "Controlled generative video; code and model weights have different licensing."
+    risk: "Current model weights use LTX community licensing; do not add to default commercial pipeline without review."
+  - id: lucide
+    name: Lucide
+    url: https://github.com/lucide-icons/lucide
+    layer: vector_icons
+    decision: adopt_optional
+    code_license: ISC
+    commercial_status: permissive
+    why: "Consistent, editable vector icon assets."
+  - id: tabler_icons
+    name: Tabler Icons
+    url: https://github.com/tabler/tabler-icons
+    layer: vector_icons
+    decision: adopt_optional
+    code_license: MIT
+    commercial_status: permissive
+    why: "Broad icon catalogue for infographic/UI motion."
+  - id: opentoonz
+    name: OpenToonz
+    url: https://github.com/opentoonz/opentoonz
+    layer: 2d_animation
+    decision: evaluate_optional
+    code_license: BSD-3-Clause
+    commercial_status: verify_plugins_and_assets
+    why: "Production 2D animation pipeline for hand-drawn/cutout sequences."
+  - id: mlt
+    name: MLT Framework
+    url: https://github.com/mltframework/mlt
+    layer: timeline_engine
+    decision: evaluate_optional
+    code_license: LGPL-2.1-or-later
+    commercial_status: permissive_with_obligations
+    why: "Media framework used by several NLEs; useful for native timeline rendering."

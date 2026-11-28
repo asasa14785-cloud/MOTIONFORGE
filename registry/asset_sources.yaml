@@ -1,0 +1,104 @@
+registry_version: 1
+providers:
+  - id: polyhaven
+    category: [hdri, textures, 3d_models]
+    url: https://polyhaven.com
+    api: https://api.polyhaven.com
+    access: public_api
+    asset_license: CC0-1.0
+    commercial_default: true
+    attribution: "Assets are CC0. Using the live API in a product/service requires visible Poly Haven credit and a unique User-Agent."
+    auto_download: allow_after_asset_id_and_hash_record
+  - id: ambientcg
+    category: [textures, materials, hdri, models]
+    url: https://ambientcg.com
+    access: public_catalog
+    asset_license: CC0-1.0
+    commercial_default: true
+    attribution: optional
+    auto_download: require_asset_page_verification
+  - id: openverse
+    category: [images, audio, video]
+    url: https://openverse.org
+    api: https://api.openverse.org/v1/
+    access: public_api
+    asset_license: per_item
+    commercial_default: only_if_item_license_allows
+    attribution: per_license
+    auto_download: require_original_source_and_license_page
+  - id: google_fonts
+    category: [fonts]
+    url: https://fonts.google.com
+    access: catalog
+    asset_license: per_family_OFL_or_other_open_license
+    commercial_default: verify_family_license
+    attribution: per_family
+    auto_download: require_font_license_file
+  - id: fontsource
+    category: [fonts]
+    url: https://github.com/fontsource/fontsource
+    access: npm_registry_and_github
+    asset_license: per_font_family
+    commercial_default: verify_family_license
+    attribution: per_family
+    auto_download: require_font_license_file
+  - id: lucide
+    category: [icons]
+    url: https://github.com/lucide-icons/lucide
+    access: github
+    asset_license: ISC
+    commercial_default: true
+    attribution: not_required_by_license
+    auto_download: allow_after_version_pin
+  - id: tabler_icons
+    category: [icons]
+    url: https://github.com/tabler/tabler-icons
+    access: github
+    asset_license: MIT
+    commercial_default: true
+    attribution: not_required_by_license
+    auto_download: allow_after_version_pin
+  - id: freesound
+    category: [sound_effects, ambience, foley]
+    url: https://freesound.org
+    api: https://freesound.org/docs/api/
+    access: api_key
+    asset_license: per_item_CC_license
+    commercial_default: false
+    attribution: per_item
+    auto_download: deny_for_commercial_without_provider_permission
+    risk: "Freesound API terms state free API use is for non-commercial purposes; commercial API use requires contacting Freesound."
+  - id: pexels
+    category: [stock_video, stock_photo]
+    url: https://www.pexels.com/api/
+    access: api_key
+    asset_license: provider_terms
+    commercial_default: verify_current_terms_and_asset_restrictions
+    attribution: "Show prominent Pexels link in search UI; credit creator when possible."
+    api_key_issuance_status_checked: "new key issuance paused 2026-11-28"
+    auto_download: deny_until_per_asset_terms_review
+  - id: pixabay
+    category: [stock_video, stock_photo, music, sound_effects]
+    url: https://pixabay.com/api/docs/
+    access: api_key
+    asset_license: provider_content_license
+    commercial_default: verify_current_terms_and_asset_restrictions
+    attribution: "Show Pixabay source link; verify content license."
+    cache_requirement: "24 hours for API results"
+    auto_download: deny_bulk_download_and_require_per_asset_review
+  - id: mixkit
+    category: [stock_video, music, sound_effects, templates]
+    url: https://mixkit.co
+    access: website_catalog
+    asset_license: per_asset_mixkit_license
+    commercial_default: verify_category_specific_terms
+    attribution: provider_terms
+    auto_download: deny_bulk_scraping
+  - id: kenney
+    category: [2d_assets, ui, game_assets, audio]
+    url: https://kenney.nl/assets
+    access: curated_downloads
+    asset_license: CC0_for_listed_asset_packs_check_pack_page
+    commercial_default: verify_pack_page
+    attribution: optional_when_CC0
+    auto_download: require_asset_pack_page
