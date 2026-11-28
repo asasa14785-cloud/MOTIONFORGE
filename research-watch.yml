@@ -1,0 +1,40 @@
+name: MOTIONFORGE Research Watch
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: "Search phrase for repos/models/papers/assets/patent concepts"
+        required: true
+        default: "agentic video editing motion graphics tracking audio"
+  schedule:
+    - cron: "17 4 * * 1"
+permissions:
+  contents: read
+  actions: write
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install research adapters
+        run: python -m pip install -e .
+      - name: Search public research sources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          QUERY: ${{ github.event.inputs.query || 'agentic video editing motion graphics tracking audio' }}
+        run: |
+          mkdir -p research/snapshots/${GITHUB_RUN_ID}
+          motionforge research all "$QUERY" --limit 12 --out research/snapshots/${GITHUB_RUN_ID}/all_sources.json
+          motionforge research arxiv "$QUERY" --limit 15 --out research/snapshots/${GITHUB_RUN_ID}/arxiv.json
+          motionforge research patents "$QUERY" --topic agentic_video_editing --out research/snapshots/${GITHUB_RUN_ID}/patent_discovery_links.json
+      - name: Upload research snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: motionforge-research-${{ github.run_id }}
+          path: research/snapshots/${{ github.run_id }}
+          if-no-files-found: error
+          retention-days: 45
